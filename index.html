@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TraceLab</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Inline Vector Icon Sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-curve" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17c4-1 5-9 9-9s4 6 9 2"/></symbol>
+      <symbol id="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5zM8 3v6h7V3M8 21v-7h8v7"/></symbol>
+      <symbol id="i-load" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0-4 4m4-4 4 4M4 17v3h16v-3"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+      <symbol id="i-zin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5M11 8v6M8 11h6"/></symbol>
+      <symbol id="i-zout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5M8 11h6"/></symbol>
+      <symbol id="i-fit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+      <!-- Tools -->
+      <symbol id="i-select" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 3 14 9-6 1.5L9.5 19z"/></symbol>
+      <symbol id="i-marquee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2.5"><rect x="4" y="4" width="16" height="16" rx="1.5"/></symbol>
+      <symbol id="i-lasso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 4c5.5 0 9 3 9 6.5S16.5 17 11 17s-8-2.5-8-6S5.5 4 11 4z"/><path d="M9 17c-2 1-2 3 0 4"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+      <symbol id="i-add" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 10 8l5 5 5-7"/><circle cx="10" cy="8" r="2.2" fill="var(--surface)"/><circle cx="15" cy="13" r="2.2" fill="var(--surface)"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 9 7l6 8 5-9" stroke-dasharray="2 2.5"/><rect x="2.5" y="16.5" width="3" height="3" fill="currentColor"/><rect x="7.5" y="5.5" width="3" height="3" fill="currentColor"/><rect x="13.5" y="13.5" width="3" height="3" fill="currentColor"/></symbol>
+      <symbol id="i-wand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 11-11m-2-2 2 2m1-6v3m4 3h-3m2-5-2 2"/></symbol>
+      <symbol id="i-redraw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c4-8 7 4 11-5 2-4 4-3 7-4"/><path d="m14 4 4 4-9 9H5v-4z"/></symbol>
+      <symbol id="i-smoothb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 14c3-5 6 5 9 0s6-5 9 0"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 2.5" opacity=".45"/></symbol>
+      <symbol id="i-magnet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v7a6 6 0 0 0 12 0V4M6 8h4M14 8h4"/></symbol>
+      <symbol id="i-del" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h12M5 13l8-8 6 6-8 8H8z"/></symbol>
+      <symbol id="i-pick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+      <symbol id="i-mask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12s3-6 8-6 8 6 8 6-3 6-8 6-8-6-8-6z"/><path d="m5 5 14 14"/></symbol>
+      <symbol id="i-roi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="12" r="1.5"/></symbol>
+      <symbol id="i-crop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v16h16M2 6h16v16"/></symbol>
+      <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6m0-7a1.5 1.5 0 0 1 3 0v7m0-5a1.5 1.5 0 0 1 3 0v6m0-3a1.5 1.5 0 0 1 3 0v5a6 6 0 0 1-12 0v-3l-2-3a1.5 1.5 0 0 1 2.4-1.8L8 13"/></symbol>
+      <!-- Panels & Modes -->
+      <symbol id="i-axes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-5 3 3 5-7"/></symbol>
+      <symbol id="i-trace" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 16c3 0 3-9 6-9s3 9 6 9 3-9 6-9"/></symbol>
+      <symbol id="i-sets" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--surface)"/><circle cx="16" cy="12" r="2" fill="var(--surface)"/><circle cx="10" cy="18" r="2" fill="var(--surface)"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5-8 8"/></symbol>
+      <symbol id="i-export" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+      <symbol id="i-eyeoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l18 18M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.7A16.6 16.6 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.2-.9"/></symbol>
+      <symbol id="i-dots" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-paste" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16m0 0-4-4m4 4 4-4M17 20V4m0 0-4 4m4-4 4 4"/></symbol>
+      <symbol id="i-vbar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 20V10M12 20V4M18 20v-7"/></symbol>
+      <symbol id="i-hbar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M4 12h16M4 18h7"/></symbol>
+      <symbol id="i-pie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v9h9a9 9 0 1 1-9-9z"/></symbol>
+      <symbol id="i-polar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v18M3 12h18"/></symbol>
+      <symbol id="i-tern" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4 3 20h18z"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol>
+      <symbol id="i-dist" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 17 17 3l4 4L7 21zM8 12l2 2M11 9l2 2M14 6l2 2"/></symbol>
+      <symbol id="i-angle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16M4 20 16 6M10 20a6 6 0 0 0-2-4"/></symbol>
+      <symbol id="i-area" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m5 8 7-4 7 5-2 9H7z"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></symbol>
+      <symbol id="i-kbd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12.5h.01M10 12.5h.01M14 12.5h.01M18 12.5h.01M7 16h10"/></symbol>
+      <symbol id="i-panel-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+      <symbol id="i-panel-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="i-fs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></symbol>
+      <symbol id="i-fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Floating Tooltip & Context Menus -->
+  <div id="tooltip"></div>
+  <div id="typeMenu" class="ctx-menu ctx-grid"></div>
+  <div id="dsMenu" class="ctx-menu"></div>
+  <div id="toast"></div>
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="imgInput" accept="image/*" hidden>
+  <input type="file" id="projInput" accept=".json,.tracelab,.curvelab" hidden>
+
+  <div id="app-shell">
+  <!-- Minimalist Top Command Header -->
+  <header>
+    <div class="hdr-left">
+      <div class="brand">
+        <img class="brand-icon" src="assets/tracelab-icon.png" alt="TraceLab">
+        <span>TraceLab</span>
+      </div>
+
+      <button id="typeBtn" class="pill-btn" data-tip="Graph Mode" data-desc="Switch between 2D XY, Bar, Pie, Polar, Ternary, Map, Distance, Angle, and Area modes.">
+        <svg class="ico ico-sm" id="typeIco"><use href="#i-axes"/></svg>
+        <span id="typeLbl">2D XY</span>
+        <svg class="ico ico-sm" style="opacity:.6"><use href="#i-chev"/></svg>
+      </button>
+
+      <div class="hdr-group">
+        <button class="ibtn" id="btnOpen" data-tip="Open Image" data-key="Ctrl+O" data-desc="Load a plot image (PNG, JPG, GIF, WEBP, BMP, SVG). Drag & drop or paste (Ctrl+V) anytime."><svg class="ico"><use href="#i-open"/></svg></button>
+        <button class="ibtn" id="btnSaveProj" data-tip="Save Project" data-key="Ctrl+S" data-desc="Save image, calibration, datasets, masks, and settings as JSON."><svg class="ico"><use href="#i-save"/></svg></button>
+        <button class="ibtn" id="btnLoadProj" data-tip="Load Project" data-desc="Reopen a saved project file."><svg class="ico"><use href="#i-load"/></svg></button>
+      </div>
+
+      <div class="hdr-group">
+        <button class="ibtn" id="btnUndo" data-tip="Undo" data-key="Ctrl+Z" data-desc="Revert the previous edit, trace, or calibration step."><svg class="ico"><use href="#i-undo"/></svg></button>
+        <button class="ibtn" id="btnRedo" data-tip="Redo" data-key="Ctrl+Y" data-desc="Re-apply a previously undone action."><svg class="ico"><use href="#i-redo"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Centered Horizontal Studio Workflow Tabs -->
+    <nav id="panel-tabs" aria-label="Workspace Panels">
+      <button class="ptab on" data-panel="axes" data-tip="Calibrate & Axes" data-key="1" data-desc="Auto-detect axes, set X1/X2/Y1/Y2 values (math expressions ok), parallel & origin locks."><svg class="ico ico-sm"><use href="#i-axes"/></svg><span>Calibrate</span></button>
+      <button class="ptab" data-panel="trace" data-tip="Auto-Trace Lines" data-key="2" data-desc="Smooth continuity-constrained curve tracer with dark-pixel filtering & legend masking."><svg class="ico ico-sm"><use href="#i-trace"/></svg><span>Trace</span></button>
+      <button class="ptab" data-panel="sets" data-tip="Datasets & Lock" data-key="3" data-desc="Manage curves, Primary X/Y reference (20% guides), duplicate, copy & paste points."><svg class="ico ico-sm"><use href="#i-sets"/></svg><span>Series</span></button>
+      <button class="ptab" data-panel="dataopt" data-tip="Polish & Smoothing" data-key="4" data-desc="Control smoothness, point count, de-spike, simplify, resample, curve fit & gaps."><svg class="ico ico-sm"><use href="#i-sliders"/></svg><span>Polish</span></button>
+      <button class="ptab" data-panel="image" data-tip="Image Lab" data-key="5" data-desc="Rotate, deskew, flip, crop, remove grid, enhance contrast & magnifier loupe."><svg class="ico ico-sm"><use href="#i-image"/></svg><span>Image</span></button>
+      <button class="ptab" data-panel="export" data-tip="Export & Plot" data-key="6" data-desc="Preview combined plot and export CSV, TSV, Excel, JSON, Python, MATLAB, HTML or LaTeX."><svg class="ico ico-sm"><use href="#i-export"/></svg><span>Export</span></button>
+    </nav>
+
+    <div class="hdr-right">
+      <button class="ibtn on" id="btnToggleData" data-tip="Toggle Data Sheet" data-key="Ctrl+[" data-desc="Show or hide the left live plot & data table dock."><svg class="ico"><use href="#i-panel-l"/></svg></button>
+      <button class="ibtn on" id="btnToggleInsp" data-tip="Toggle Inspector" data-key="Ctrl+]" data-desc="Show or hide the right studio inspector dock."><svg class="ico"><use href="#i-panel-r"/></svg></button>
+      <button class="pill-btn accent-soft-btn" id="btnShortcuts" data-tip="Keyboard Shortcuts" data-key="?" data-desc="Open the full searchable keyboard shortcut guide."><svg class="ico ico-sm"><use href="#i-kbd"/></svg><span>Shortcuts</span><kbd class="hdr-kbd">?</kbd></button>
+      <button class="ibtn" id="btnFullscreen" data-tip="Full Screen" data-key="F" data-desc="Toggle full-screen studio mode for maximum workspace."><svg class="ico" id="fsIco"><use href="#i-fs"/></svg></button>
+      <button class="ibtn" id="btnTheme" data-tip="Toggle Theme" data-key="T" data-desc="Switch between Porcelain Light and Obsidian Dark studio themes."><svg class="ico"><use href="#i-moon"/></svg></button>
+    </div>
+  </header>
+
+  <!-- Brand-New 3-Zone Studio Workspace: Left Data Dock | Full-Bleed Canvas + Floating Tool Dock | Right Inspector -->
+  <main>
+    <!-- LEFT DOCK: Live Combined Plot & Data Table -->
+    <aside id="data-pane">
+      <div class="pane-hdr">
+        <div style="display:flex;align-items:center;gap:7px;min-width:0">
+          <span id="activeColorPill" style="width:10px;height:10px;border-radius:50%;background:#4f46e5;flex:none;box-shadow:0 0 0 2px rgba(79,70,229,0.18)"></span>
+          <h3 id="dataTitle" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Points</h3>
+        </div>
+        <button class="btn xs" id="btnAllPlot" data-tip="Expand Combined Plot" data-key="Ctrl+Shift+E" data-desc="Open a large combined chart showing all visible datasets together.">Plot All</button>
+      </div>
+      <div id="mini-chart-wrap"><canvas id="miniChart" width="236" height="126"></canvas></div>
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-cell"><span class="stat-k">Points</span><span class="stat-v" id="stPts">0</span></div>
+        <div class="stat-cell"><span class="stat-k">Peak Y</span><span class="stat-v" id="stPeak">—</span></div>
+        <div class="stat-cell"><span class="stat-k">Range Y</span><span class="stat-v" id="stRange">—</span></div>
+        <div class="stat-cell"><span class="stat-k">AUC</span><span class="stat-v" id="stAuc">—</span></div>
+      </div>
+      <div id="tbl-wrap"><table id="dataTbl"><thead><tr><th>#</th><th>X</th><th>Y</th></tr></thead><tbody></tbody></table></div>
+      <div class="row" style="margin:0">
+        <button class="btn sm grow" id="btnTblCopy" data-tip="Copy Selection" data-key="Ctrl+C">Copy</button>
+        <button class="btn sm danger grow" id="btnTblDel" data-tip="Delete Selected" data-key="Del">Delete</button>
+      </div>
+    </aside>
+
+    <!-- CENTER: Full-Bleed Canvas Stage with Floating Glass Controls -->
+    <div id="viewport">
+      <canvas id="mainCanvas"></canvas>
+
+      <!-- Floating Top-Left View & Zoom Controls -->
+      <div id="stage-hud-top">
+        <div class="glass-pill">
+          <button class="gbtn on" id="btnOverlay" data-tip="Lines Overlay" data-key="O" data-desc="Show/hide traced curves over the plot image.">Overlay</button>
+          <button class="gbtn on" id="btnRefGuides" data-tip="Primary Guides (20%)" data-key="G" data-desc="Show/hide 20% opacity reference guide lines from the Primary dataset.">Guides</button>
+          <button class="gbtn on" id="btnAxisLabels" data-tip="Axis Labels" data-key="N" data-desc="Show/hide X1/X2/Y1/Y2 calibration labels & lines while zooming.">Labels</button>
+          <span class="gsep"></span>
+          <button class="gbtn" id="btnSavePng" data-tip="Save Annotated PNG" data-key="Ctrl+Shift+S" data-desc="Export original image with traced curves drawn on top.">PNG</button>
+        </div>
+        <div class="glass-pill">
+          <button class="gbtn icon" id="btnZoomOut" data-tip="Zoom Out" data-key="-" data-desc="Zoom out (or scroll wheel)."><svg class="ico ico-sm"><use href="#i-zout"/></svg></button>
+          <span id="zoomPct" class="zoom-readout">100%</span>
+          <button class="gbtn icon" id="btnZoomIn" data-tip="Zoom In" data-key="+" data-desc="Zoom in (or scroll wheel)."><svg class="ico ico-sm"><use href="#i-zin"/></svg></button>
+          <button class="gbtn" id="btnFit" data-tip="Fit to Screen" data-key="0" data-desc="Fit the entire image cleanly inside the canvas.">Fit</button>
+        </div>
+      </div>
+
+      <!-- Auto-calibration quick confirm pill -->
+      <div id="cal-banner">
+        <span class="cal-dot"></span>
+        <span id="calBannerText">Axes auto-detected! Verify X1, X2, Y1, Y2 values.</span>
+        <button class="btn sm pri" id="calBannerOk">Got it</button>
+      </div>
+
+      <!-- Precision Magnifier Loupe -->
+      <div id="loupe-box">
+        <canvas id="loupe" width="144" height="144"></canvas>
+        <div id="loupe-readout">
+          <span id="loupe-swatch"></span>
+          <span id="loupe-coord">x: —  y: —</span>
+        </div>
+      </div>
+
+      <!-- Floating Bottom Dock Stack: Selection Bar + Tool Options Capsule + Glass Tool Dock -->
+      <div id="bottom-dock-stack">
+        <!-- Floating Selection Bar -->
+        <div id="sel-bar">
+          <span class="count" id="selCount">0 selected</span>
+          <span class="gsep"></span>
+          <button class="gbtn" id="sbCopy" data-tip="Copy Points" data-key="Ctrl+C" data-desc="Copy selected points to paste into another dataset.">Copy</button>
+          <button class="gbtn" id="sbPaste" data-tip="Paste Points" data-key="Ctrl+V" data-desc="Paste copied points into the active dataset.">Paste</button>
+          <button class="gbtn" id="sbRev" data-tip="Reverse Order" data-key="Alt+R" data-desc="Reverse the point order of the selection.">Reverse</button>
+          <button class="gbtn" id="sbFlipV" data-tip="Flip Vertical" data-key="Alt+V" data-desc="Mirror selected points vertically.">Flip V</button>
+          <button class="gbtn" id="sbSmooth" data-tip="Smooth Selected" data-key="Ctrl+Shift+M" data-desc="Smooth only the selected points.">Smooth</button>
+          <button class="gbtn danger" id="sbDel" data-tip="Delete Selected" data-key="Del" data-desc="Remove selected points.">Delete</button>
+        </div>
+
+        <!-- Floating Active Tool Options Capsule -->
+        <div id="optsbar"></div>
+
+        <!-- Floating Horizontal Frosted-Glass Tool Dock -->
+        <nav id="rail" aria-label="Editing Tools">
+          <div class="dock-grp">
+            <button class="ibtn" data-tool="select" data-tip="Select & Move" data-key="V" data-desc="Marquee-select points (Shift adds) and drag to move the whole group."><svg class="ico"><use href="#i-select"/></svg><span class="rail-badge">V</span></button>
+            <button class="ibtn" data-tool="lasso" data-tip="Lasso Select" data-key="L" data-desc="Draw a freehand loop around irregular point clusters."><svg class="ico"><use href="#i-lasso"/></svg><span class="rail-badge">L</span></button>
+            <button class="ibtn" data-tool="hand" data-tip="Hand / Pan" data-key="H" data-desc="Drag to pan zoomed canvas (or hold Space anytime)."><svg class="ico"><use href="#i-hand"/></svg><span class="rail-badge">H</span></button>
+          </div>
+          <span class="dock-sep"></span>
+          <div class="dock-grp">
+            <button class="ibtn" data-tool="cal" data-tip="Calibrate Axes" data-key="X" data-desc="Click X1, X2, Y1, Y2 reference points (3 clicks when X1=Y1)."><svg class="ico"><use href="#i-cal"/></svg><span class="rail-badge">X</span></button>
+            <button class="ibtn" data-tool="add" data-tip="Add Points" data-key="A" data-desc="Click along a curve to place points (obeys Fixed X/Y lock)."><svg class="ico"><use href="#i-add"/></svg><span class="rail-badge">A</span></button>
+            <button class="ibtn" data-tool="edit" data-tip="Edit Node & Line" data-key="E" data-desc="Drag nodes, click segment to insert, Alt+click to delete."><svg class="ico"><use href="#i-edit"/></svg><span class="rail-badge">E</span></button>
+            <button class="ibtn" data-tool="pen" data-tip="Pen Curve Fill" data-key="P" data-desc="Click sparse corners to auto-fill smooth intermediate points."><svg class="ico"><use href="#i-pen"/></svg><span class="rail-badge">P</span></button>
+            <button class="ibtn" data-tool="wand" data-tip="Magic Trace Wand" data-key="W" data-desc="Click any curve to detect its color and trace smoothly end-to-end."><svg class="ico"><use href="#i-wand"/></svg><span class="rail-badge">W</span></button>
+          </div>
+          <span class="dock-sep"></span>
+          <div class="dock-grp">
+            <button class="ibtn" data-tool="redraw" data-tip="Redraw Stretch" data-key="B" data-desc="Freehand draw over a stretch of curve to replace it cleanly."><svg class="ico"><use href="#i-redraw"/></svg><span class="rail-badge">B</span></button>
+            <button class="ibtn" data-tool="smoothb" data-tip="Smooth Brush" data-key="S" data-desc="Brush over jagged sections to gently smooth them out."><svg class="ico"><use href="#i-smoothb"/></svg><span class="rail-badge">S</span></button>
+            <button class="ibtn" data-tool="magnet" data-tip="Magnet Snap Brush" data-key="M" data-desc="Pull points magnetically onto darkest nearby curve pixels."><svg class="ico"><use href="#i-magnet"/></svg><span class="rail-badge">M</span></button>
+            <button class="ibtn" data-tool="del" data-tip="Eraser" data-key="D" data-desc="Click or sweep-drag over points to delete them."><svg class="ico"><use href="#i-del"/></svg><span class="rail-badge">D</span></button>
+          </div>
+          <span class="dock-sep"></span>
+          <div class="dock-grp">
+            <button class="ibtn" data-tool="pick" data-tip="Eyedropper" data-key="I" data-desc="Sample curve color directly from the plot image."><svg class="ico"><use href="#i-pick"/></svg><span class="rail-badge">I</span></button>
+            <button class="ibtn" data-tool="mask" data-tip="Mask Brush" data-key="K" data-desc="Paint or erase exclusion masks for legends & noise."><svg class="ico"><use href="#i-mask"/></svg><span class="rail-badge">K</span></button>
+            <button class="ibtn" data-tool="roi" data-tip="Trace Region (ROI)" data-key="R" data-desc="Drag a rectangle to restrict Auto-Trace inside it."><svg class="ico"><use href="#i-roi"/></svg><span class="rail-badge">R</span></button>
+            <button class="ibtn" data-tool="crop" data-tip="Crop Image" data-key="C" data-desc="Drag a crop rectangle and apply it."><svg class="ico"><use href="#i-crop"/></svg><span class="rail-badge">C</span></button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Empty State Dropzone -->
+      <div id="dropzone">
+        <div class="drop-card">
+          <div class="drop-icon"><svg class="ico" style="width:26px;height:26px"><use href="#i-image"/></svg></div>
+          <h2>Drop a plot image to begin</h2>
+          <p>Click to browse, drag &amp; drop, or press <kbd>Ctrl+V</kbd> to paste.<br>Axes auto-calibrate instantly · press <kbd>?</kbd> anytime for shortcuts.</p>
+          <div class="drop-pills">
+            <span class="pill">PNG</span><span class="pill">JPG</span><span class="pill">WEBP</span>
+            <span class="pill">GIF</span><span class="pill">BMP</span><span class="pill">SVG</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT DOCK: Studio Contextual Inspector -->
+    <div id="panel-wrap">
+      <section id="panel">
+        <!-- 1. AXES & CALIBRATION -->
+        <div class="pn" data-p="axes">
+          <h3>Axes &amp; Calibration</h3>
+          <p class="hint" id="calHint">Open an image to auto-detect axes instantly.</p>
+
+          <div class="row">
+            <button class="btn pri grow" id="btnAutoDetect" data-tip="Auto Detect Axes" data-desc="Automatically locates the plot frame and tick marks (supports boxed, L-shaped, and dual-Y plots).">
+              <svg class="ico ico-sm"><use href="#i-spark"/></svg> Auto Detect Axes
+            </button>
+            <button class="btn" id="btnResetCal" data-tip="Reset Markers" data-desc="Clear X1, X2, Y1, Y2 points to re-calibrate manually.">Reset</button>
+          </div>
+
+          <div class="card" data-mode="xy">
+            <h4 style="margin-top:0">Calibration Constraints</h4>
+            <div class="row"><label data-tip="Shared Origin" data-desc="X1 and Y1 occupy the exact same origin corner point (3 clicks instead of 4; moving one moves both)."><input type="checkbox" id="optSharedOrigin" checked> X1 and Y1 are the same point</label></div>
+            <div class="row"><label data-tip="Parallel X Axis" data-desc="X2 stays locked horizontally parallel to X1 so the X-axis is perfectly level."><input type="checkbox" id="optParallelX" checked> X2 follows X1 axis parallel</label></div>
+            <div class="row"><label data-tip="Parallel Y Axis" data-desc="Y2 stays locked vertically parallel to Y1 so the Y-axis is perfectly vertical."><input type="checkbox" id="optParallelY" checked> Y2 follows Y1 axis parallel</label></div>
+            <div class="row"><label data-tip="Snap to Tick Marks" data-desc="Auto-detect places markers on the first & last tick marks instead of the outer frame corners."><input type="checkbox" id="optUseTicks" checked> Snap to first/last tick marks</label></div>
+          </div>
+
+          <h4 data-mode="xy barv barh">Reference Values <span style="font-weight:400;text-transform:none">(math ok: pi, 1/4, 1e-3)</span></h4>
+          <div class="g2" data-mode="xy barv barh">
+            <label data-mode="xy barh">X1 (start)<input type="text" id="valX1" value="0"></label>
+            <label data-mode="xy barh">X2 (end)<input type="text" id="valX2" value="100"></label>
+            <label data-mode="xy barv">Y1 (bottom)<input type="text" id="valY1" value="0"></label>
+            <label data-mode="xy barv">Y2 (top)<input type="text" id="valY2" value="100"></label>
+          </div>
+
+          <div class="g2" data-mode="xy" style="margin-top:6px">
+            <label>X Scale
+              <select id="scaleX">
+                <option value="linear">Linear</option>
+                <option value="log10">Log 10</option>
+                <option value="ln">Natural Log (ln)</option>
+                <option value="recip">Reciprocal (1/x)</option>
+                <option value="date">Date / Time</option>
+                <option value="lon">Longitude</option>
+              </select>
+            </label>
+            <label>Y Scale
+              <select id="scaleY">
+                <option value="linear">Linear</option>
+                <option value="log10">Log 10</option>
+                <option value="ln">Natural Log (ln)</option>
+                <option value="recip">Reciprocal (1/y)</option>
+                <option value="date">Date / Time</option>
+                <option value="lat">Latitude</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field" data-mode="xy" style="margin-top:6px">Y Axis Side (dual-axis plots)
+            <select id="ySide">
+              <option value="auto">Auto (match color)</option>
+              <option value="left">Left Y Axis</option>
+              <option value="right">Right Y Axis</option>
+            </select>
+          </label>
+
+          <!-- Mode-specific calibration inputs -->
+          <div class="g2" data-mode="map dist area">
+            <label>Scale Bar Length<input type="text" id="mapLen" value="100"></label>
+            <label>Unit<input type="text" id="mapUnit" value="m"></label>
+          </div>
+          <div class="g2" data-mode="polar">
+            <label>Ref Radius<input type="text" id="polarR" value="1"></label>
+            <label>Ref Angle<input type="text" id="polarTheta" value="0"></label>
+            <label>Unit<select id="polarUnit"><option value="deg">Degrees</option><option value="rad">Radians</option></select></label>
+            <label>Direction<select id="polarDir"><option value="ccw">CCW</option><option value="cw">CW</option></select></label>
+          </div>
+          <div class="g2" data-mode="tern">
+            <label>Total<input type="text" id="ternTotal" value="100"></label>
+            <label>Corner A<input type="text" id="ternA" value="A"></label>
+            <label>Corner B<input type="text" id="ternB" value="B"></label>
+            <label>Corner C<input type="text" id="ternC" value="C"></label>
+          </div>
+          <div class="g2" data-mode="pie">
+            <label>Total (optional)<input type="text" id="pieTotal" placeholder="auto 100%"></label>
+            <label>Direction<select id="pieDir"><option value="cw">Clockwise</option><option value="ccw">Counter-CW</option></select></label>
+          </div>
+          <div class="row" data-mode="pie"><label><input type="checkbox" id="pieClose" checked> Close last slice to start</label></div>
+
+          <h4>Measure Summary</h4>
+          <div class="card card-tight" id="measureReadout">Select a calibration or measure mode to inspect readings.</div>
+        </div>
+
+        <!-- 2. AUTO-TRACE LINES -->
+        <div class="pn" data-p="trace" hidden>
+          <h3>Auto-Trace Lines</h3>
+          <p class="hint">Name the dataset, choose its color (click chip or Eyedropper <b>I</b>), then click <b>Trace Line</b>. Only dark, smooth curve points are captured.</p>
+
+          <div class="card" data-mode="xy">
+            <h4 style="margin-top:0">Target Dataset &amp; Color</h4>
+            <label class="field">Dataset Name<input type="text" id="trName" placeholder="e.g. Hybrid"></label>
+            <div class="row" style="margin-top:8px">
+              <input type="color" id="trColor" value="#2563eb" data-tip="Target Curve Color" data-desc="Pick the exact color of the curve you want to trace.">
+              <button class="btn sm" id="btnPickColor" data-tip="Sample from Plot" data-desc="Click directly on the plotted line to sample its color."><svg class="ico ico-sm"><use href="#i-pick"/></svg> Pick</button>
+              <select id="trStyle" style="flex:1" data-tip="Line Style Filter" data-desc="Helps separate same-color solid vs dashed curves (e.g. red solid vs red dashed).">
+                <option value="any">Style: Any</option>
+                <option value="solid">Solid only</option>
+                <option value="dashed">Dashed / Dotted</option>
+              </select>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <button class="btn sm grow" id="btnScanColors" data-tip="Find Colors" data-desc="Scans inside the plot frame (ignoring grid & legend) to find dominant curve colors.">Detect Colors</button>
+            </div>
+            <div class="palette-grid" id="paletteChips"></div>
+          </div>
+
+          <div data-mode="xy">
+            <h4>Trace Controls</h4>
+            <div class="g2">
+              <label>Color Tolerance<input type="number" id="trTol" value="62" min="15" max="160"></label>
+              <label>Points per Line<input type="number" id="trCount" value="80" min="5" max="1000"></label>
+              <label>Smoothness<input type="number" id="trSmooth" value="3" min="0" max="15" step="0.5"></label>
+              <label>Gap Bridge (px)<input type="number" id="trGap" value="12" min="2" max="50"></label>
+            </div>
+            <div class="row"><label data-tip="Dark Curves Only" data-desc="Strictly captures only dark/vivid curve pixels — rejects light halos, pale gridlines & JPEG artifacts."><input type="checkbox" id="trDarkOnly" checked> Capture dark pixels only</label></div>
+            <div class="row"><label data-tip="Follow Overlaps" data-desc="When a curve hides underneath another darker line, follow the shared line smoothly until it separates."><input type="checkbox" id="trOverlap" checked> Follow overlapping hidden segments</label></div>
+            <div class="row"><label data-tip="Ignore Legend" data-desc="Automatically detects and masks out bordered legend boxes and legend text rows."><input type="checkbox" id="trNoLegend" checked> Auto-exclude legend &amp; text</label></div>
+            <div class="row"><label data-tip="Ignore Grid" data-desc="Automatically detects and down-weights solid gray and dotted black grid lines."><input type="checkbox" id="trNoGrid" checked> Auto-suppress grid lines</label></div>
+            <div class="row"><label data-tip="Steep Drops" data-desc="Allows tracing near-vertical brittle drops while still rejecting random noise spikes."><input type="checkbox" id="trSteep" checked> Allow steep vertical drops</label></div>
+            <div class="row"><label data-tip="Include Filled Areas" data-desc="Enable if tracing the top envelope of filled bars or shaded regions."><input type="checkbox" id="trFilled"> Include filled bars / areas</label></div>
+
+            <div class="row" style="margin-top:10px">
+              <button class="btn pri grow" id="btnTraceActive" data-tip="Auto-Trace Active Curve" data-desc="Smoothly traces the selected color into the active dataset, obeying Fixed X/Y axis lock.">Trace Active Line</button>
+              <button class="btn" id="btnTraceAll" data-tip="Auto-Trace All Colors" data-desc="Detects all curve colors in the plot and creates a separate dataset for each.">Trace All</button>
+            </div>
+            <p class="hint" style="margin-top:6px">Tip: Use the <b>Magic Wand (W)</b> tool and click right on a curve to seed-trace it from that exact point!</p>
+          </div>
+
+          <div data-mode="barv barh">
+            <div class="row">
+              <input type="color" id="barColor" value="#2563eb">
+              <input type="number" id="barTol" value="65" style="width:64px">
+              <button class="btn pri grow" id="btnDetectBars">Detect Bars</button>
+            </div>
+          </div>
+
+          <h4>Masks &amp; ROI</h4>
+          <div class="row">
+            <button class="btn sm grow" data-tool-btn="mask" data-tip="Exclusion Mask Brush" data-desc="Paint over areas Auto-Trace must skip.">Mask Brush</button>
+            <button class="btn sm grow" data-tool-btn="roi" data-tip="Region of Interest" data-desc="Draw a bounding box to restrict tracing.">ROI Box</button>
+            <button class="btn sm" id="btnClearMasks" data-tip="Clear Masks" data-desc="Remove painted exclusion mask and ROI box.">Clear</button>
+          </div>
+          <div class="row">
+            <span style="font-size:11px;color:var(--text-muted)">Brush</span>
+            <input type="range" id="maskBrushSize" min="4" max="60" value="16">
+            <span class="val-pill" id="maskBrushLbl">16px</span>
+          </div>
+        </div>
+
+        <!-- 3. DATASETS & AXIS LOCK -->
+        <div class="pn" data-p="sets" hidden>
+          <h3>Datasets <span style="font-weight:500;font-size:11px;color:var(--text-soft)" id="dsCountLbl">1</span></h3>
+          <div class="ds-list" id="dsList"></div>
+          <div class="row">
+            <button class="btn sm pri grow" id="btnAddDS" data-tip="New Dataset" data-desc="Create a new data series.">+ New</button>
+            <button class="btn sm" id="btnDupDS" data-tip="Duplicate Dataset" data-desc="Clone the active dataset with all its points.">Duplicate</button>
+            <button class="btn sm" id="btnPasteToDS" data-tip="Paste Points" data-desc="Paste copied points into the active dataset.">Paste</button>
+          </div>
+          <div class="row">
+            <button class="btn sm grow" id="btnClearPts" data-tip="Clear Points" data-desc="Remove all points from the active dataset.">Clear Pts</button>
+            <button class="btn sm danger" id="btnDelDS" data-tip="Delete Dataset" data-desc="Delete the active dataset permanently.">Delete</button>
+          </div>
+
+          <div class="card" data-mode="xy">
+            <h4 style="margin-top:0">Fixed Axis Reference (Multi-Series)</h4>
+            <label class="field">Axis Lock Mode
+              <select id="lockAxis">
+                <option value="none">Off — all datasets free</option>
+                <option value="x" selected>Fix X-Axis (follow Primary X)</option>
+                <option value="y">Fix Y-Axis (follow Primary Y)</option>
+              </select>
+            </label>
+            <p class="hint" style="margin:7px 0 6px">The <b>Primary</b> dataset (crimson ribbon) casts <b>20% opacity guide lines</b>. Every following dataset obeys those exact X (or Y) values across Add, Drag, Redraw, Pen Fill, and Auto-Trace.</p>
+            <button class="btn sm grow" id="btnSyncAllLock" data-tip="Sync Followers Now" data-desc="Resample all following datasets onto the Primary dataset's exact X (or Y) values.">Sync Followers to Primary</button>
+          </div>
+        </div>
+
+        <!-- 4. DATA OPTIONS & SMOOTHING -->
+        <div class="pn" data-p="dataopt" hidden>
+          <h3>Data Options</h3>
+          <p class="hint" id="optScopeHint">Applies to selected points (2+) or the entire active dataset.</p>
+
+          <div class="card">
+            <h4 style="margin-top:0">Smoothness &amp; Noise Control</h4>
+            <label class="field">Filter Method
+              <select id="smMethod">
+                <option value="savgol">Savitzky-Golay (peak-preserving)</option>
+                <option value="gaussian">Gaussian Kernel</option>
+                <option value="moving">Moving Average</option>
+                <option value="spline">Catmull-Rom Spline</option>
+                <option value="none">None (raw)</option>
+              </select>
+            </label>
+            <div class="row" style="margin-top:8px">
+              <span style="font-size:11px;color:var(--text-muted)">Strength</span>
+              <input type="range" id="smStrength" min="0" max="10" step="0.5" value="2.5">
+              <span class="val-pill" id="smStrengthLbl">2.5</span>
+            </div>
+            <div class="row">
+              <button class="btn sm pri grow" id="btnApplySmooth">Apply Smooth</button>
+              <button class="btn sm" id="btnDespike" data-tip="Remove Spikes" data-desc="Automatically suppresses sudden single-point irregular jumps while preserving smooth trends.">De-Spike</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 style="margin-top:0">Point Count &amp; Sampling</h4>
+            <div class="g2">
+              <label>Target Points<input type="number" id="resCount" value="60" min="2" max="2000"></label>
+              <label>Method
+                <select id="resMode">
+                  <option value="smart">Smart (peaks)</option>
+                  <option value="uniformX">Uniform X</option>
+                  <option value="uniformLen">Arc Length</option>
+                </select>
+              </label>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <button class="btn sm grow" id="btnResample">Resample</button>
+              <button class="btn sm" id="btnSubdiv" data-tip="Subdivide ×2" data-desc="Insert a midpoint between every pair of adjacent points.">×2</button>
+            </div>
+            <div class="row">
+              <button class="btn sm grow" id="btnSimplify" data-tip="Simplify (RDP)" data-desc="Remove redundant collinear points while keeping corners & peaks.">Simplify</button>
+              <input type="number" id="simpEps" value="1.5" min="0.2" step="0.2" style="width:58px" data-tip="Tolerance (px)">
+            </div>
+            <div class="row">
+              <button class="btn sm grow" id="btnSnapAll" data-tip="Snap to Curve" data-desc="Pull points onto the darkest matching curve pixels within radius.">Snap to Curve</button>
+              <input type="number" id="snapRad" value="12" min="2" max="50" style="width:58px" data-tip="Search radius (px)">
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 style="margin-top:0">Order, Gaps &amp; Direction</h4>
+            <div class="row">
+              <button class="btn sm grow" id="btnSortAsc">Sort X ↑</button>
+              <button class="btn sm grow" id="btnSortDesc">Sort X ↓</button>
+              <button class="btn sm" id="btnReverse">Reverse</button>
+            </div>
+            <div class="row">
+              <button class="btn sm grow" id="btnFlipH" data-tip="Flip Horizontal" data-desc="Mirror selected points left-to-right.">Flip H</button>
+              <button class="btn sm grow" id="btnFlipV" data-tip="Flip Vertical" data-desc="Mirror selected points top-to-bottom.">Flip V</button>
+            </div>
+            <div class="row">
+              <button class="btn sm grow" id="btnFillLin">Fill Gap (Line)</button>
+              <button class="btn sm grow" id="btnFillSpline">Fill Gap (Smooth)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 style="margin-top:0">Curve Fitting Preview</h4>
+            <div class="row">
+              <select id="fitType" style="flex:1">
+                <option value="none">None</option>
+                <option value="poly1">Linear</option>
+                <option value="poly2">Polynomial (deg 2)</option>
+                <option value="poly3">Polynomial (deg 3)</option>
+                <option value="poly4">Polynomial (deg 4)</option>
+                <option value="exp">Exponential</option>
+                <option value="power">Power Law</option>
+              </select>
+              <button class="btn sm" id="btnFitApply" data-tip="Replace with Fit" data-desc="Sample the fitted equation back onto the dataset points.">Apply</button>
+            </div>
+            <div id="fitReadout" class="hint" style="margin:6px 0 0;font-weight:600;color:var(--accent)"></div>
+          </div>
+
+          <div class="card" data-mode="xy">
+            <h4 style="margin-top:0">Add Exact Coordinate</h4>
+            <div class="g2">
+              <label>X Value<input type="text" id="exactX" placeholder="e.g. 0.015"></label>
+              <label>Y Value<input type="text" id="exactY" placeholder="e.g. 0.45"></label>
+            </div>
+            <button class="btn sm pri grow" id="btnAddExact" style="width:100%;margin-top:6px">Add Point (X, Y)</button>
+          </div>
+        </div>
+
+        <!-- 5. IMAGE LAB & MAGNIFIER -->
+        <div class="pn" data-p="image" hidden>
+          <h3>Image &amp; Magnifier</h3>
+          <h4>Transform</h4>
+          <div class="row">
+            <button class="btn sm grow" id="btnRotL">Rotate -90°</button>
+            <button class="btn sm grow" id="btnRotR">Rotate +90°</button>
+          </div>
+          <div class="row">
+            <button class="btn sm grow" id="btnImgFlipH">Flip H</button>
+            <button class="btn sm grow" id="btnImgFlipV">Flip V</button>
+            <button class="btn sm" id="btnScaleUp">×2</button>
+            <button class="btn sm" id="btnScaleDn">×0.5</button>
+          </div>
+          <div class="row">
+            <span style="font-size:11px;color:var(--text-muted)">Deskew</span>
+            <input type="range" id="deskewAng" min="-15" max="15" step="0.2" value="0">
+            <span class="val-pill" id="deskewLbl">0°</span>
+            <button class="btn sm" id="btnApplyDeskew">Apply</button>
+          </div>
+          <div class="row">
+            <button class="btn sm grow" data-tool-btn="crop">Select Crop</button>
+            <button class="btn sm pri grow" id="btnApplyCrop">Apply Crop</button>
+          </div>
+
+          <h4>Clean Up Filters</h4>
+          <div class="row">
+            <button class="btn sm grow" id="btnFiltGrid" data-tip="Remove Grid" data-desc="Lightens pale gray grids to pure white while preserving black and colored curves.">Remove Grid</button>
+            <button class="btn sm grow" id="btnFiltContrast" data-tip="Enhance Curves" data-desc="Boosts contrast so dark lines stand out sharply.">Enhance</button>
+          </div>
+          <div class="row">
+            <button class="btn sm grow" id="btnFiltGray">Grayscale</button>
+            <button class="btn sm grow" id="btnFiltInvert">Invert</button>
+          </div>
+          <div class="row">
+            <button class="btn sm" id="btnFiltThr">B&amp;W Thr</button>
+            <input type="range" id="imgThr" min="30" max="230" value="150">
+            <span class="val-pill" id="imgThrLbl">150</span>
+          </div>
+          <div class="row">
+            <span style="font-size:11px;color:var(--text-muted)">Img Opacity</span>
+            <input type="range" id="imgOpacity" min="0.15" max="1" step="0.05" value="1">
+            <span class="val-pill" id="imgOpLbl">100%</span>
+          </div>
+          <div class="row">
+            <button class="btn sm danger grow" id="btnResetImg">Reset Original Image</button>
+          </div>
+
+          <h4>Precision Magnifier</h4>
+          <div class="row"><label><input type="checkbox" id="optLoupe" checked> Show magnifier loupe</label></div>
+          <div class="row">
+            <span style="font-size:11px;color:var(--text-muted)">Zoom</span>
+            <input type="range" id="loupeMag" min="2" max="20" value="7">
+            <span class="val-pill" id="loupeMagLbl">7×</span>
+          </div>
+        </div>
+
+        <!-- 6. EXPORT -->
+        <div class="pn" data-p="export" hidden>
+          <h3>Export Data</h3>
+          <h4>Format</h4>
+          <div class="row">
+            <select id="expFmt" style="flex:1">
+              <option value="csv">CSV (.csv)</option>
+              <option value="tsv">TSV (.tsv)</option>
+              <option value="matrix">Shared-X Matrix (.csv)</option>
+              <option value="excel">Microsoft Excel (.xls)</option>
+              <option value="json">JSON (.json)</option>
+              <option value="python">Python / NumPy (.py)</option>
+              <option value="matlab">MATLAB Matrix (.m)</option>
+              <option value="html">HTML Table (.html)</option>
+              <option value="latex">LaTeX Tabular (.tex)</option>
+              <option value="custom">Custom Separator</option>
+            </select>
+            <input type="text" id="expSep" value=";" style="width:42px" data-tip="Separator">
+          </div>
+
+          <h4>Sorting</h4>
+          <select id="expSort">
+            <option value="none">As digitized</option>
+            <option value="asc">X ascending</option>
+            <option value="desc">X descending</option>
+            <option value="nn">Nearest neighbor</option>
+          </select>
+
+          <h4>Number Format</h4>
+          <div class="row">
+            <select id="expNF" style="flex:1">
+              <option value="exact" selected>Exact (full precision)</option>
+              <option value="auto">Automatic</option>
+              <option value="dec">Fixed Decimals</option>
+              <option value="sig">Significant Digits</option>
+              <option value="exp">Exponential (sci)</option>
+            </select>
+            <input type="number" id="expND" value="6" min="0" max="15" style="width:54px">
+          </div>
+
+          <div class="row" style="margin-top:14px">
+            <button class="btn pri grow" id="btnDownload">Download File</button>
+            <button class="btn" id="btnCopyExp">Copy</button>
+          </div>
+          <h4>Plot Preview <span id="expPreviewMeta" style="font-weight:400;text-transform:none;color:var(--text-muted)"></span></h4>
+          <div style="margin-top:6px;padding:6px;border-radius:8px;background:#fff;border:1px solid var(--border-strong);cursor:pointer" id="expPlotBox" data-tip="Expand Plot" data-desc="Click to open the full-size combined plot window.">
+            <canvas id="expPreviewChart" width="250" height="190" style="width:100%;height:auto;display:block"></canvas>
+            <div id="expPlotLegend" style="display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;padding-top:5px;border-top:1px solid var(--border);font-size:10.5px;color:var(--text-muted)"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Minimal Bottom Status Strip -->
+  <footer id="statusbar">
+    <span id="status-msg">Ready — open or drop a scientific plot image to begin.</span>
+    <div class="steps-bar">
+      <span class="step-item" id="stLoad">Image</span>
+      <span class="step-item" id="stCal">Calibrated</span>
+      <span class="step-item" id="stData">Digitized</span>
+      <span class="step-item" id="stExport">Ready</span>
+    </div>
+    <span class="st-chip" id="stCursor">x: —  y: —</span>
+    <span class="st-chip" id="stLockInfo">Lock: X Fixed</span>
+    <span class="st-chip" id="stImgDim">—</span>
+  </footer>
+  </div><!-- /#app-shell -->
+
+  <!-- Combined Datasets Plot Modal -->
+  <dialog id="allPlotDlg" class="studio-dlg" style="width:780px;max-width:95vw">
+    <div class="dlg-hdr">
+      <div>
+        <h3>Combined Datasets Plot</h3>
+        <p class="dlg-sub">All visible series rendered on shared axes</p>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn sm pri" id="btnSaveAllPlotPng">Save Chart PNG</button>
+        <button class="ibtn" id="btnCloseAllPlot" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+    <canvas id="allPlotCanvas" width="720" height="420" style="width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff;display:block"></canvas>
+    <div id="allPlotLegend" style="display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:12px;font-size:12px"></div>
+  </dialog>
+
+  <!-- Keyboard Shortcuts Modal (Focused, Background Blurred) -->
+  <dialog id="shortcutsDlg" class="studio-dlg shortcuts-dlg">
+    <div class="dlg-hdr">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img class="brand-icon" src="assets/tracelab-icon.png" alt="TraceLab">
+        <div>
+          <h3>Keyboard Shortcuts</h3>
+          <p class="dlg-sub">Every tool, workflow panel, action, and live value control</p>
+        </div>
+      </div>
+      <button class="ibtn" id="btnCloseShortcuts" aria-label="Close shortcuts"><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+
+    <div class="sc-toolbar">
+      <div class="sc-search-wrap">
+        <svg class="ico ico-sm"><use href="#i-search"/></svg>
+        <input type="text" id="scSearch" placeholder="Search shortcuts (e.g. trace, smooth, zoom, copy)..." autocomplete="off">
+      </div>
+      <div class="sc-cats" id="scCats">
+        <button class="sc-cat on" data-cat="all">All</button>
+        <button class="sc-cat" data-cat="tools">Tools</button>
+        <button class="sc-cat" data-cat="panels">Panels</button>
+        <button class="sc-cat" data-cat="actions">Actions</button>
+        <button class="sc-cat" data-cat="values">Values</button>
+        <button class="sc-cat" data-cat="view">View</button>
+      </div>
+    </div>
+
+    <div class="sc-body" id="scList"></div>
+
+    <div class="sc-foot">
+      <span>Press <kbd>Esc</kbd> or <kbd>?</kbd> anytime to close</span>
+      <span>Shortcuts automatically pause while typing in an input box</span>
+    </div>
+  </dialog>
+
+  <!-- Modular Scripts (classic defer works cleanly over file:// without CORS errors) -->
+  <script src="js/math.js" defer></script>
+  <script src="js/analysis.js" defer></script>
+  <script src="js/vision.js" defer></script>
+  <script src="js/export.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
